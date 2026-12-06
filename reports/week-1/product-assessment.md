@@ -4,7 +4,7 @@
 
 **Week:** 1
 
-**Areas covered:** #14 Landing page (full — mobile), #17 Register & email verification, #18 Login & password recovery (partial — mobile: email sign-in link requested, Google sign-in works; forgot/reset untested), #21 Dashboard, #25 Flashcards & study, #29 Fundamentals, #30 Mock tests, #33 Practice. Not yet tested: #22 Vocabulary, #26 Vocabulary quiz.
+**Areas covered:** #14 Landing page (full — mobile), #17 Register & email verification, #18 Login & password recovery (mobile), #21 Dashboard, #22 Vocabulary (mobile — no issues found), #25 Flashcards & study, #26 Vocabulary quiz (mobile — the page is a 404), #29 Fundamentals, #30 Mock tests, #33 Practice. All 10 areas covered.
 
 ## 1. Product overview
 Doshomik IELTS is a site that helps learners get ready for the IELTS exam. It has vocabulary sets and flashcards, grammar lessons, practice quizzes, full mock tests, and a dashboard that tracks your streak, XP and words. It is made for learners in Bangladesh, and most of them will use it on a phone.
@@ -20,6 +20,9 @@ Doshomik IELTS is a site that helps learners get ready for the IELTS exam. It ha
 - Articles lesson and quiz (mobile) — finished a 10-question quiz, score 2/10.
 - Landing page (mobile) — full scroll: hero, features, daily practice checklist, score prediction, hiring section, footer.
 - Login (mobile) — asked for an email sign-in link (confirmation shown), signed in with Google.
+- Login (mobile) — Facebook, X and Instagram buttons do nothing; no forgot/reset password found.
+- Vocabulary (mobile) — tested, no issues found. /vocabulary redirects to /fundamentals.
+- Vocabulary quiz (mobile) — /study/vocab-quiz is a 404, so the quiz could not be opened at all.
 - Flashcards on mobile — studied two vocabulary sets through Fundamentals, flipped cards, used the Word List and study modes.
 - Practice lesson on mobile — finished a "Most Misspelled Words" spelling lesson, 5/10 first-try correct.
 
@@ -91,6 +94,10 @@ Doshomik IELTS is a site that helps learners get ready for the IELTS exam. It ha
 - [Mock tests — Mobile] The timer resets to 30:00 on re-entry, but answers stay. See [BUG-30-02](bugs/BUG-30-02.md) (DRAFT).
 - [Mock tests — Mobile] The answer checker accepted "Priya patal" for "Priya Patel". See [BUG-30-03](bugs/BUG-30-03.md) (DRAFT).
 - [Mock tests — Mobile] The profile says "GRAMMAR QUIZZES 0 Attempts" after finishing a quiz that saved 2/10 on the lesson. See [BUG-30-04](bugs/BUG-30-04.md) (DRAFT).
+- [Login — Mobile] The Facebook, X and Instagram buttons on /login do nothing. See [BUG-18-01](bugs/BUG-18-01.md).
+- [Login — Mobile] /forgot-password and /reset-password have no pages — both redirect to /login, and /login has no recovery link. See [BUG-18-02](bugs/BUG-18-02.md).
+- [Vocabulary quiz — Mobile] /study/vocab-quiz is a 404 — the whole quiz area is unreachable. See [BUG-26-01](bugs/BUG-26-01.md).
+- [Vocabulary — Mobile] /vocabulary redirects to /fundamentals, which shows the same modules with the Vocabulary filter selected. The content is reachable; the route itself is not a separate page.
 
 ## 8. Feature ideas
 - Add an email sign-up route, or take the dead social buttons off the register page and say so. A learner without Google cannot sign up at all right now.
@@ -106,7 +113,8 @@ Doshomik IELTS is a site that helps learners get ready for the IELTS exam. It ha
 
 ## 9. Cross-device notes
 - Desktop: all 5 areas done — #17 Register, #21 Dashboard, #29 Fundamentals, #25 Flashcards, #33 Practice. Tested at 1920px and 1280px. 1440px was not checked exactly (a 1536px proxy held up, but that is not 1440px). Fundamentals was only seen at 1920px. Register was also checked at about 500px for the mobile menu.
-- Mobile: Mock tests tested (#30) on kz's phone, signed in as VERIFY POP ([email removed]), not the Kz Samir account. A second video (7 Dec, 12 min, on the Kz Samir account) covered the landing page in full (#14), Login in part (#18: email link requested, Google sign-in works; forgot/reset untested), Register Terms/Privacy (#17), flashcards through Fundamentals, and a Practice spelling lesson. Vocabulary (#22) and Vocab quiz (#26) still not tested.
+- Mobile: Mock tests tested (#30) on kz's phone, signed in as VERIFY POP ([email removed]), not the Kz Samir account. A second video (7 Dec, 12 min, on the Kz Samir account) covered the landing page in full (#14), Login in part (#18: email link requested, Google sign-in works), Register Terms/Privacy (#17), flashcards through Fundamentals, and a Practice spelling lesson. kz then tested the rest himself on his phone (7 Dec ~01:48): #18 social buttons dead and no forgot/reset password, #26 /study/vocab-quiz is a 404, #22 Vocabulary no issues found. A signed-in browser check the same night confirmed the #26 404 and the missing forgot/reset pages, and that /vocabulary redirects to /fundamentals. All 10 areas are now covered.
+- Open questions from the browser check (7 Dec ~01:49): the signed-in dashboard showed "Total XP 1,220", "Band Score 6.5", "Target 7.5", "Exam Date Apr 15, 2027" and "Study Streak 1 day" — but the account was at 83 XP after the video session, and Target/Exam Date were "Not set" on desktop. Needs kz to check what his dashboard actually shows.
 - What differed: the keyboard-open card overlap and the timer/answers reset were only seen on mobile. The keyboard radio-group failure was only seen on desktop. The dead Search button, the "Sign In" flash on fresh loads, and the stats disagreeing between pages showed up on both. The streak disagreement showed up again on mobile — and the landing page's checklist agrees with /practice (1 day) against the dashboard (0 days). The Terms/Privacy password-account wording from desktop was confirmed on mobile too. The keyboard-open card overlap from #30 did not appear in this video's typing questions.
 - No console access on desktop, so console errors could not be checked. No 375px check was recorded for mobile.
 
@@ -118,6 +126,8 @@ Doshomik IELTS is a site that helps learners get ready for the IELTS exam. It ha
 | [BUG-17-02](bugs/BUG-17-02.md) | #17 Register & email verification — Desktop | Header Search button does nothing, on every page | High |
 | [BUG-17-03](bugs/BUG-17-03.md) | #17 Register & email verification — Desktop | /login shows a blank main area on first load, for about 8 seconds | Medium |
 | [BUG-17-04](bugs/BUG-17-04.md) | #17 Register & email verification — Desktop | No visible hover state on the Google button, "Mock Tests" link and "Terms" link | Low |
+| [BUG-18-01](bugs/BUG-18-01.md) | #18 Login & password recovery — Mobile | Facebook, X and Instagram buttons on /login do nothing | High |
+| [BUG-18-02](bugs/BUG-18-02.md) | #18 Login & password recovery — Mobile | /forgot-password and /reset-password have no pages, and /login has no recovery link | Medium |
 | [BUG-21-01](bugs/BUG-21-01.md) | #21 Dashboard — Desktop | Skill deep links show the wrong skill — every link opens the Speaking section | High |
 | [BUG-21-02](bugs/BUG-21-02.md) | #21 Dashboard — Desktop | "Review" in Today's plan goes to the general Fundamentals list, not a review session | Medium |
 | [BUG-21-03](bugs/BUG-21-03.md) | #21 Dashboard — Desktop | Vocabulary stats changed with no review activity in the session | Medium |
@@ -137,6 +147,7 @@ Doshomik IELTS is a site that helps learners get ready for the IELTS exam. It ha
 | [BUG-25-07](bugs/BUG-25-07.md) | #25 Flashcards & study — Desktop | The 404 pages offer no way back — no "Go home" or "Back" link | Low |
 | [BUG-25-08](bugs/BUG-25-08.md) | #25 Flashcards & study — Desktop | Set cards on /flashcards show no hover state | Low |
 | [BUG-25-09](bugs/BUG-25-09.md) | #25 Flashcards & study — Desktop | Card descriptions on /flashcards cut off mid-word | Low |
+| [BUG-26-01](bugs/BUG-26-01.md) | #26 Vocabulary quiz — Mobile | /study/vocab-quiz is a 404 — the whole quiz area is unreachable | Critical |
 | [BUG-33-01](bugs/BUG-33-01.md) | #33 Practice — Desktop | Answer options cannot be used by keyboard alone — arrow keys do nothing | High |
 | [BUG-33-02](bugs/BUG-33-02.md) | #33 Practice — Desktop | XP is given again for redoing a lesson you already finished | Medium |
 | [BUG-33-03](bugs/BUG-33-03.md) | #33 Practice — Desktop | Dashboard and /practice disagree on the streak | Medium |
