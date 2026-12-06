@@ -4,7 +4,7 @@
 
 **Week:** 1
 
-**Areas covered:** #14 Landing page (partial — quick scroll only), #17 Register & email verification, #21 Dashboard, #25 Flashcards & study, #29 Fundamentals, #30 Mock tests, #33 Practice. Not yet tested: #18 Login & password recovery, #22 Vocabulary, #26 Vocabulary quiz.
+**Areas covered:** #14 Landing page (full — mobile), #17 Register & email verification, #18 Login & password recovery (partial — mobile: email sign-in link requested, Google sign-in works; forgot/reset untested), #21 Dashboard, #25 Flashcards & study, #29 Fundamentals, #30 Mock tests, #33 Practice. Not yet tested: #22 Vocabulary, #26 Vocabulary quiz.
 
 ## 1. Product overview
 Doshomik IELTS is a site that helps learners get ready for the IELTS exam. It has vocabulary sets and flashcards, grammar lessons, practice quizzes, full mock tests, and a dashboard that tracks your streak, XP and words. It is made for learners in Bangladesh, and most of them will use it on a phone.
@@ -18,10 +18,13 @@ Doshomik IELTS is a site that helps learners get ready for the IELTS exam. It ha
 - Practice — did full lessons end to end, answered questions, redid a lesson.
 - Mock tests (mobile) — started a Listening full test, answered 19 of 40 questions, saw the results screen.
 - Articles lesson and quiz (mobile) — finished a 10-question quiz, score 2/10.
-- Landing page (mobile) — quick scroll only, not the full checklist.
+- Landing page (mobile) — full scroll: hero, features, daily practice checklist, score prediction, hiring section, footer.
+- Login (mobile) — asked for an email sign-in link (confirmation shown), signed in with Google.
+- Flashcards on mobile — studied two vocabulary sets through Fundamentals, flipped cards, used the Word List and study modes.
+- Practice lesson on mobile — finished a "Most Misspelled Words" spelling lesson, 5/10 first-try correct.
 
 ## 3. Usability problems
-- [Register — Desktop] Terms of Use and Privacy Policy talk about password accounts that do not exist. The register page is Google-only.
+- [Register — Desktop] Terms of Use and Privacy Policy talk about password accounts that do not exist. The register page is Google-only. Confirmed on mobile too — Privacy §5 mentions "hashed passwords".
 - [Register — Desktop] The disabled Facebook, X and Instagram buttons give no reason why they do nothing. A learner may keep clicking them.
 - [Register — Desktop] The page is very sparse at 1920px — a narrow card with big empty bands down to the footer.
 - [Register — Desktop] "Join the hub" in the footer goes to an external Discord invite, with no sign that it leaves the site.
@@ -77,7 +80,8 @@ Doshomik IELTS is a site that helps learners get ready for the IELTS exam. It ha
 - [Dashboard — Desktop] The "THIS WEEK" chart ticks Sunday as "studied" while the streak reads "0 days".
 - [Dashboard — Desktop] The landing page shows a generic "0 DAY STREAK / Today's Progress 0%" widget even when signed in, while the dashboard shows 23% for the same day.
 - [Practice — Desktop] The dashboard says "Streak 0 days" while /practice says "1 day streak", and the dashboard chart ticks the day as studied. See [BUG-33-03](bugs/BUG-33-03.md).
-- [Practice — Desktop] Two "daily goals" that measure different things — minutes on the dashboard, XP on /practice. /practice showed 63/30 (210%) with the bar capped at 100.
+- [Landing page — Mobile] The landing page's "Today's study checklist" shows "1 DAY STREAK" while the dashboard and profile show "0 days". Same disagreement as [BUG-33-03](bugs/BUG-33-03.md). Not yet confirmed whether the landing checklist is live data or a static demo.
+- [Practice — Desktop] Two "daily goals" that measure different things — minutes on the dashboard, XP on /practice. /practice showed 63/30 (210%) with the bar capped at 100. After one more lesson on mobile it showed 83/30 (277%).
 - [Flashcards — Desktop] Progress is split across three places that disagree. Hub card: "Education and Learning — Progress 1/40". /practice: the same module at "0/5 lessons" and 0 XP. Landing page Score Prediction: all 0%.
 - [Flashcards — Desktop] Flashcard study earns no XP. After 6 words reviewed, 2 mastered and 2 correct quiz answers, /practice still read "0/30 XP today" and "total XP 0". Practice lessons do earn XP.
 - [Practice — Desktop] "Words mastered 0" on the lesson-complete screen after a perfect 10/10 lesson, because "mastered" only counts flashcard "Got it" marks. See [BUG-33-04](bugs/BUG-33-04.md).
@@ -102,8 +106,8 @@ Doshomik IELTS is a site that helps learners get ready for the IELTS exam. It ha
 
 ## 9. Cross-device notes
 - Desktop: all 5 areas done — #17 Register, #21 Dashboard, #29 Fundamentals, #25 Flashcards, #33 Practice. Tested at 1920px and 1280px. 1440px was not checked exactly (a 1536px proxy held up, but that is not 1440px). Fundamentals was only seen at 1920px. Register was also checked at about 500px for the mobile menu.
-- Mobile: Mock tests tested (#30) on kz's phone, signed in as VERIFY POP ([email removed]), not the Kz Samir account. Landing page (#14) only got a quick scroll. Login (#18), Vocabulary (#22) and Vocab quiz (#26) not tested yet.
-- What differed: the keyboard-open card overlap and the timer/answers reset were only seen on mobile. The keyboard radio-group failure was only seen on desktop. The dead Search button, the "Sign In" flash on fresh loads, and the stats disagreeing between pages showed up on both.
+- Mobile: Mock tests tested (#30) on kz's phone, signed in as VERIFY POP ([email removed]), not the Kz Samir account. A second video (7 Dec, 12 min, on the Kz Samir account) covered the landing page in full (#14), Login in part (#18: email link requested, Google sign-in works; forgot/reset untested), Register Terms/Privacy (#17), flashcards through Fundamentals, and a Practice spelling lesson. Vocabulary (#22) and Vocab quiz (#26) still not tested.
+- What differed: the keyboard-open card overlap and the timer/answers reset were only seen on mobile. The keyboard radio-group failure was only seen on desktop. The dead Search button, the "Sign In" flash on fresh loads, and the stats disagreeing between pages showed up on both. The streak disagreement showed up again on mobile — and the landing page's checklist agrees with /practice (1 day) against the dashboard (0 days). The Terms/Privacy password-account wording from desktop was confirmed on mobile too. The keyboard-open card overlap from #30 did not appear in this video's typing questions.
 - No console access on desktop, so console errors could not be checked. No 375px check was recorded for mobile.
 
 ## Linked bug reports
