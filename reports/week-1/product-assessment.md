@@ -45,8 +45,8 @@ Doshomik IELTS is a site that helps learners get ready for the IELTS exam. It ha
 - [Mock tests — Mobile] The matching questions tell you to use TAB keys to move between options — on a phone.
 
 ## 4. Accessibility problems
-- [Practice — Desktop] Answer options cannot be used by keyboard alone. Arrow keys do nothing, and Space only picks the first option. A keyboard-only learner can never pick the right answer except by luck. See BUG-33-01.
-- [Fundamentals — Desktop] In dark mode, module cards lose their titles from their accessible names. A screen reader hears only "Progress 0/40", 63 times over. See BUG-29-02.
+- [Practice — Desktop] Answer options cannot be used by keyboard alone. Arrow keys do nothing, and Space only picks the first option. A keyboard-only learner can never pick the right answer except by luck. See [BUG-33-01](bugs/BUG-33-01.md).
+- [Fundamentals — Desktop] In dark mode, module cards lose their titles from their accessible names. A screen reader hears only "Progress 0/40", 63 times over. See [BUG-29-02](bugs/BUG-29-02.md).
 - [Fundamentals — Desktop] Card titles live only inside the card images, so in-page find (Ctrl+F) cannot find a module by name.
 - [Register — Desktop] Keyboard focus on "Join the hub" is hard to tell apart from the button's normal outline.
 - [Register — Desktop] On /login, the disabled Facebook, X and Instagram buttons look the same as the enabled "Continue with Google" button. Nothing says they are off.
@@ -76,17 +76,17 @@ Doshomik IELTS is a site that helps learners get ready for the IELTS exam. It ha
 - [Dashboard — Desktop] Mock-test sections disagree. Dashboard says "Full Mock Test 1 — 3 sections" and "Timed, exam conditions". /mock-tests says "4 OF 4 SECTIONS READY" and also says timed exams "are being built".
 - [Dashboard — Desktop] The "THIS WEEK" chart ticks Sunday as "studied" while the streak reads "0 days".
 - [Dashboard — Desktop] The landing page shows a generic "0 DAY STREAK / Today's Progress 0%" widget even when signed in, while the dashboard shows 23% for the same day.
-- [Practice — Desktop] The dashboard says "Streak 0 days" while /practice says "1 day streak", and the dashboard chart ticks the day as studied. See BUG-33-03.
+- [Practice — Desktop] The dashboard says "Streak 0 days" while /practice says "1 day streak", and the dashboard chart ticks the day as studied. See [BUG-33-03](bugs/BUG-33-03.md).
 - [Practice — Desktop] Two "daily goals" that measure different things — minutes on the dashboard, XP on /practice. /practice showed 63/30 (210%) with the bar capped at 100.
 - [Flashcards — Desktop] Progress is split across three places that disagree. Hub card: "Education and Learning — Progress 1/40". /practice: the same module at "0/5 lessons" and 0 XP. Landing page Score Prediction: all 0%.
 - [Flashcards — Desktop] Flashcard study earns no XP. After 6 words reviewed, 2 mastered and 2 correct quiz answers, /practice still read "0/30 XP today" and "total XP 0". Practice lessons do earn XP.
-- [Practice — Desktop] "Words mastered 0" on the lesson-complete screen after a perfect 10/10 lesson, because "mastered" only counts flashcard "Got it" marks. See BUG-33-04.
-- [Dashboard — Desktop] Vocabulary stats moved with no review activity (Words reviewed 2 → 3, Mastered 0 → 1). Seen once, cause not found. See BUG-21-03.
+- [Practice — Desktop] "Words mastered 0" on the lesson-complete screen after a perfect 10/10 lesson, because "mastered" only counts flashcard "Got it" marks. See [BUG-33-04](bugs/BUG-33-04.md).
+- [Dashboard — Desktop] Vocabulary stats moved with no review activity (Words reviewed 2 → 3, Mastered 0 → 1). Seen once, cause not found. See [BUG-21-03](bugs/BUG-21-03.md).
 - [Dashboard — Desktop] The notifications badge fell from 2 unread to 1 unread without opening notifications. Same in the Fundamentals session.
 - [Dashboard — Desktop] The dark-mode toggle did nothing on the first click, then worked on a later click.
-- [Mock tests — Mobile] The timer resets to 30:00 on re-entry, but answers stay. See BUG-30-02 (DRAFT).
-- [Mock tests — Mobile] The answer checker accepted "Priya patal" for "Priya Patel". See BUG-30-03 (DRAFT).
-- [Mock tests — Mobile] The profile says "GRAMMAR QUIZZES 0 Attempts" after finishing a quiz that saved 2/10 on the lesson. See BUG-30-04 (DRAFT).
+- [Mock tests — Mobile] The timer resets to 30:00 on re-entry, but answers stay. See [BUG-30-02](bugs/BUG-30-02.md) (DRAFT).
+- [Mock tests — Mobile] The answer checker accepted "Priya patal" for "Priya Patel". See [BUG-30-03](bugs/BUG-30-03.md) (DRAFT).
+- [Mock tests — Mobile] The profile says "GRAMMAR QUIZZES 0 Attempts" after finishing a quiz that saved 2/10 on the lesson. See [BUG-30-04](bugs/BUG-30-04.md) (DRAFT).
 
 ## 8. Feature ideas
 - Add an email sign-up route, or take the dead social buttons off the register page and say so. A learner without Google cannot sign up at all right now.
@@ -110,35 +110,35 @@ Doshomik IELTS is a site that helps learners get ready for the IELTS exam. It ha
 
 | Bug ID | Area / Issue | Title | Severity |
 |---|---|---|---|
-| BUG-17-01 | #17 Register & email verification — Desktop | No registration form — sign-up is Google-only, the other sign-up buttons are dead | High |
-| BUG-17-02 | #17 Register & email verification — Desktop | Header Search button does nothing, on every page | High |
-| BUG-17-03 | #17 Register & email verification — Desktop | /login shows a blank main area on first load, for about 8 seconds | Medium |
-| BUG-17-04 | #17 Register & email verification — Desktop | No visible hover state on the Google button, "Mock Tests" link and "Terms" link | Low |
-| BUG-21-01 | #21 Dashboard — Desktop | Skill deep links show the wrong skill — every link opens the Speaking section | High |
-| BUG-21-02 | #21 Dashboard — Desktop | "Review" in Today's plan goes to the general Fundamentals list, not a review session | Medium |
-| BUG-21-03 | #21 Dashboard — Desktop | Vocabulary stats changed with no review activity in the session | Medium |
-| BUG-21-04 | #21 Dashboard — Desktop | Sticky header is see-through — page content shows through it | Low |
-| BUG-21-05 | #21 Dashboard — Desktop | Dark-mode toggle does nothing on the first click | Low |
-| BUG-21-06 | #21 Dashboard — Desktop | Header briefly shows "Sign In" on every fresh page load, even when signed in | Low |
-| BUG-29-01 | #29 Fundamentals — Desktop | /fundamentals/grammar and /fundamentals/vocabulary have no pages, and where they send you changes between visits | High |
-| BUG-29-02 | #29 Fundamentals — Desktop | In dark mode, module cards lose their titles from their accessible names | Medium |
-| BUG-29-03 | #29 Fundamentals — Desktop | Slow first render with no loading feedback on several pages | Low |
-| BUG-29-04 | #29 Fundamentals — Desktop | Decorative rings cut through long card titles | Low |
-| BUG-25-01 | #25 Flashcards & study — Desktop | Every link on /flashcards is a 404 — the set pages do not exist at that address | Critical |
-| BUG-25-02 | #25 Flashcards & study — Desktop | /study/flashcards is a 404 | Critical |
-| BUG-25-03 | #25 Flashcards & study — Desktop | /study redirects to localhost | High |
-| BUG-25-04 | #25 Flashcards & study — Desktop | "Reset Progress" does nothing — no confirmation, no reset, no feedback | Medium |
-| BUG-25-05 | #25 Flashcards & study — Desktop | "Still Learning" records a review silently — nothing on screen changes | Medium |
-| BUG-25-06 | #25 Flashcards & study — Desktop | Spelling-lesson quiz questions are headed "WHAT DOES THIS WORD MEAN?" when they are about spelling | Low |
-| BUG-25-07 | #25 Flashcards & study — Desktop | The 404 pages offer no way back — no "Go home" or "Back" link | Low |
-| BUG-25-08 | #25 Flashcards & study — Desktop | Set cards on /flashcards show no hover state | Low |
-| BUG-25-09 | #25 Flashcards & study — Desktop | Card descriptions on /flashcards cut off mid-word | Low |
-| BUG-33-01 | #33 Practice — Desktop | Answer options cannot be used by keyboard alone — arrow keys do nothing | High |
-| BUG-33-02 | #33 Practice — Desktop | XP is given again for redoing a lesson you already finished | Medium |
-| BUG-33-03 | #33 Practice — Desktop | Dashboard and /practice disagree on the streak | Medium |
-| BUG-33-04 | #33 Practice — Desktop | "Words mastered 0" on the lesson-complete screen after a perfect 10/10 lesson | Low |
-| BUG-30-01 | #30 Mock tests — Mobile | Question cards render doubled and overlapping when the on-screen keyboard opens | Medium (DRAFT) |
-| BUG-30-02 | #30 Mock tests — Mobile | Timer resets to 30:00 on re-entry, but your answers stay | Medium (DRAFT) |
-| BUG-30-03 | #30 Mock tests — Mobile | Answer checker accepted a misspelling — "Priya patal" marked Correct for "Priya Patel" | Low (DRAFT) |
-| BUG-30-04 | #30 Mock tests — Mobile | Profile says "GRAMMAR QUIZZES 0 Attempts" after finishing a grammar quiz | Medium (DRAFT) |
-| BUG-30-05 | #30 Mock tests — Mobile | Practice-quiz dialog flashes white with garbled text when reopened | Low (DRAFT) |
+| [BUG-17-01](bugs/BUG-17-01.md) | #17 Register & email verification — Desktop | No registration form — sign-up is Google-only, the other sign-up buttons are dead | High |
+| [BUG-17-02](bugs/BUG-17-02.md) | #17 Register & email verification — Desktop | Header Search button does nothing, on every page | High |
+| [BUG-17-03](bugs/BUG-17-03.md) | #17 Register & email verification — Desktop | /login shows a blank main area on first load, for about 8 seconds | Medium |
+| [BUG-17-04](bugs/BUG-17-04.md) | #17 Register & email verification — Desktop | No visible hover state on the Google button, "Mock Tests" link and "Terms" link | Low |
+| [BUG-21-01](bugs/BUG-21-01.md) | #21 Dashboard — Desktop | Skill deep links show the wrong skill — every link opens the Speaking section | High |
+| [BUG-21-02](bugs/BUG-21-02.md) | #21 Dashboard — Desktop | "Review" in Today's plan goes to the general Fundamentals list, not a review session | Medium |
+| [BUG-21-03](bugs/BUG-21-03.md) | #21 Dashboard — Desktop | Vocabulary stats changed with no review activity in the session | Medium |
+| [BUG-21-04](bugs/BUG-21-04.md) | #21 Dashboard — Desktop | Sticky header is see-through — page content shows through it | Low |
+| [BUG-21-05](bugs/BUG-21-05.md) | #21 Dashboard — Desktop | Dark-mode toggle does nothing on the first click | Low |
+| [BUG-21-06](bugs/BUG-21-06.md) | #21 Dashboard — Desktop | Header briefly shows "Sign In" on every fresh page load, even when signed in | Low |
+| [BUG-29-01](bugs/BUG-29-01.md) | #29 Fundamentals — Desktop | /fundamentals/grammar and /fundamentals/vocabulary have no pages, and where they send you changes between visits | High |
+| [BUG-29-02](bugs/BUG-29-02.md) | #29 Fundamentals — Desktop | In dark mode, module cards lose their titles from their accessible names | Medium |
+| [BUG-29-03](bugs/BUG-29-03.md) | #29 Fundamentals — Desktop | Slow first render with no loading feedback on several pages | Low |
+| [BUG-29-04](bugs/BUG-29-04.md) | #29 Fundamentals — Desktop | Decorative rings cut through long card titles | Low |
+| [BUG-25-01](bugs/BUG-25-01.md) | #25 Flashcards & study — Desktop | Every link on /flashcards is a 404 — the set pages do not exist at that address | Critical |
+| [BUG-25-02](bugs/BUG-25-02.md) | #25 Flashcards & study — Desktop | /study/flashcards is a 404 | Critical |
+| [BUG-25-03](bugs/BUG-25-03.md) | #25 Flashcards & study — Desktop | /study redirects to localhost | High |
+| [BUG-25-04](bugs/BUG-25-04.md) | #25 Flashcards & study — Desktop | "Reset Progress" does nothing — no confirmation, no reset, no feedback | Medium |
+| [BUG-25-05](bugs/BUG-25-05.md) | #25 Flashcards & study — Desktop | "Still Learning" records a review silently — nothing on screen changes | Medium |
+| [BUG-25-06](bugs/BUG-25-06.md) | #25 Flashcards & study — Desktop | Spelling-lesson quiz questions are headed "WHAT DOES THIS WORD MEAN?" when they are about spelling | Low |
+| [BUG-25-07](bugs/BUG-25-07.md) | #25 Flashcards & study — Desktop | The 404 pages offer no way back — no "Go home" or "Back" link | Low |
+| [BUG-25-08](bugs/BUG-25-08.md) | #25 Flashcards & study — Desktop | Set cards on /flashcards show no hover state | Low |
+| [BUG-25-09](bugs/BUG-25-09.md) | #25 Flashcards & study — Desktop | Card descriptions on /flashcards cut off mid-word | Low |
+| [BUG-33-01](bugs/BUG-33-01.md) | #33 Practice — Desktop | Answer options cannot be used by keyboard alone — arrow keys do nothing | High |
+| [BUG-33-02](bugs/BUG-33-02.md) | #33 Practice — Desktop | XP is given again for redoing a lesson you already finished | Medium |
+| [BUG-33-03](bugs/BUG-33-03.md) | #33 Practice — Desktop | Dashboard and /practice disagree on the streak | Medium |
+| [BUG-33-04](bugs/BUG-33-04.md) | #33 Practice — Desktop | "Words mastered 0" on the lesson-complete screen after a perfect 10/10 lesson | Low |
+| [BUG-30-01](bugs/BUG-30-01.md) | #30 Mock tests — Mobile | Question cards render doubled and overlapping when the on-screen keyboard opens | Medium (DRAFT) |
+| [BUG-30-02](bugs/BUG-30-02.md) | #30 Mock tests — Mobile | Timer resets to 30:00 on re-entry, but your answers stay | Medium (DRAFT) |
+| [BUG-30-03](bugs/BUG-30-03.md) | #30 Mock tests — Mobile | Answer checker accepted a misspelling — "Priya patal" marked Correct for "Priya Patel" | Low (DRAFT) |
+| [BUG-30-04](bugs/BUG-30-04.md) | #30 Mock tests — Mobile | Profile says "GRAMMAR QUIZZES 0 Attempts" after finishing a grammar quiz | Medium (DRAFT) |
+| [BUG-30-05](bugs/BUG-30-05.md) | #30 Mock tests — Mobile | Practice-quiz dialog flashes white with garbled text when reopened | Low (DRAFT) |
